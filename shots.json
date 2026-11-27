@@ -8,16 +8,16 @@
   }
  },
  {
-  "file": "2-deals-filtered.jpg",
-  "path": "#/?discount=50",
+  "file": "2-deals-sorted.jpg",
+  "path": "#/?sort=saved",
   "viewport": {
    "height": 800,
    "width": 1280
   }
  },
  {
-  "file": "3-deal-detail.jpg",
-  "path": "#/deal/d26",
+  "file": "3-deals-filtered.jpg",
+  "path": "#/?discount=50",
   "viewport": {
    "height": 800,
    "width": 1280
@@ -27,7 +27,7 @@
   "file": "4-deals-phone.jpg",
   "path": "#/",
   "viewport": {
-   "height": 844,
+   "height": 1200,
    "width": 390
   }
  }

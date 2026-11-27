@@ -24,10 +24,11 @@ function show() {
     if (params.get('store')) filters.store = params.get('store');
     if (params.get('category')) filters.category = params.get('category');
     if (params.get('q')) filters.query = params.get('q');
+    if (params.get('sort') && ['discount', 'saved', 'price-low', 'price-high', 'name'].includes(params.get('sort'))) filters.sort = params.get('sort');
   }
   if (hash.startsWith('#/deal/')) {
     const id = hash.slice('#/deal/'.length);
-    renderDetail(root, deals.find((d) => d.id === id));
+    renderDetail(root, deals.find((d) => d.id === id), deals);
     window.scrollTo(0, 0);
     return;
   }

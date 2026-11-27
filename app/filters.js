@@ -64,6 +64,33 @@ export function applyFilters(deals, f) {
   return out;
 }
 
+// Cross-store compare: the same product name at two or more stores.
+// Names are matched on a normalized key (lowercase, letters and digits
+// only), so a product written identically in deals.js groups with itself.
+// A group counts only when it spans two or more different stores.
+export function compareKey(name) {
+  return name.toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+export function compareGroups(deals) {
+  const groups = new Map();
+  for (const d of deals) {
+    const key = compareKey(d.name);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(d);
+  }
+  for (const [key, list] of [...groups]) {
+    if (new Set(list.map((d) => d.store)).size < 2) groups.delete(key);
+  }
+  return groups;
+}
+
+// The other stores carrying this same product, cheapest first.
+export function compareFor(deal, groups) {
+  const list = groups.get(compareKey(deal.name)) || [];
+  return list.filter((d) => d.id !== deal.id).sort((a, b) => a.sale - b.sale);
+}
+
 export function averageDiscount(deals) {
   if (!deals.length) return 0;
   return Math.round(deals.reduce((s, d) => s + d.pct, 0) / deals.length);
